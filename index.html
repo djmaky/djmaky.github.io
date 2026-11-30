@@ -36,11 +36,12 @@ nav a:hover{color:var(--text);background:var(--line)}
 .menu-btn{display:none;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--raised);color:var(--text);font:500 14px var(--sans);cursor:pointer}
 
 /* Hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:112px 0 64px}
-.hero .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--deep) url('caver10.JPG') center bottom/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(22,21,19,.92) 0%,rgba(22,21,19,.6) 45%,rgba(22,21,19,.15) 75%),
+  linear-gradient(180deg,rgba(22,21,19,0) 55%,var(--bg) 100%)}
+.hero .wrap{position:relative;width:100%;padding-bottom:96px}
 .hero-text{max-width:560px;animation:rise 480ms var(--ease) both}
-.hero-photo{width:100%;max-width:520px;justify-self:end;aspect-ratio:4/5;max-height:calc(100svh - 176px);border-radius:16px;overflow:hidden;background:var(--card)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
 .kicker{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-2)}
 .hero h1{font-size:clamp(56px,9vw,112px);line-height:1.02;font-weight:500;letter-spacing:-.03em;margin:16px 0 20px}
 .lede em{font-style:normal;color:var(--gold)}
@@ -72,7 +73,17 @@ section+section{border-top:1px solid var(--line)}
 
 /* Studio */
 .studio{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.studio img{width:100%;height:100%;min-height:360px;object-fit:cover}
+.vinyl-stage{position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#262421 0%,#1c1a18 70%);overflow:hidden}
+.record{position:relative;width:min(320px,72%);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.09) 35deg,rgba(255,255,255,0) 75deg,rgba(255,255,255,0) 200deg,rgba(255,255,255,.07) 235deg,rgba(255,255,255,0) 275deg),repeating-radial-gradient(circle,#0e0d0c 0 1px,#191816 1px 3px);box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 0 0 6px #0b0a09}
+.studio:hover .record{animation:spin 3s linear infinite}
+.record-label{position:absolute;inset:32%;border-radius:50%;background:var(--gold);color:var(--on-gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.record-label span{font:600 18px/1 var(--sans);letter-spacing:-.01em}
+.record-label small{font:400 11px/1 var(--mono)}
+.record-label::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--deep);top:50%;left:50%;transform:translate(-50%,-50%)}
+.arm{position:absolute;top:12%;right:15%;width:6px;height:52%;border-radius:3px;background:linear-gradient(90deg,#8a847a,#d8d1c4 50%,#8a847a);transform-origin:50% 0;transform:rotate(24deg)}
+.arm::before{content:"";position:absolute;top:-14px;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#262421;border:4px solid #8a847a}
+.arm::after{content:"";position:absolute;bottom:-12px;left:50%;width:14px;height:24px;margin-left:-7px;border-radius:3px;background:#aaa398}
+@keyframes spin{to{transform:rotate(360deg)}}
 .studio-body{padding:48px;display:flex;flex-direction:column;justify-content:center}
 .studio-body h3{font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.02em}
 .studio-body p{color:var(--text-2);font-size:18px;line-height:28px;margin-top:12px;max-width:28rem}
@@ -106,9 +117,8 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
   nav{display:none;position:absolute;top:64px;left:20px;right:20px;flex-direction:column;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
   nav.open{display:flex}
   .menu-btn{display:block}
-  .hero{min-height:0;padding:96px 0 48px}
-  .hero .wrap{grid-template-columns:1fr;gap:32px}
-  .hero-photo{justify-self:stretch;max-width:none;max-height:none}
+  .hero .wrap{padding-bottom:48px}
+  .hero::before{background:linear-gradient(180deg,rgba(22,21,19,.2) 20%,rgba(22,21,19,.85) 65%,var(--bg) 100%)}
   .hero h1{font-size:56px}
   .lede{font-size:18px;line-height:28px}
   section{padding:64px 0}
@@ -116,7 +126,7 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
   .about p{font-size:18px;line-height:28px}
   .gallery{columns:2;column-gap:8px}
   .gallery button{margin-bottom:8px;border-radius:8px}
-  .studio img{min-height:280px;max-height:360px}
+  .vinyl-stage{min-height:320px}
   .studio{gap:0}
   .studio-body,.book{padding:32px 24px}
   footer .wrap{flex-direction:column;justify-content:center;gap:4px;height:auto;padding-top:20px;padding-bottom:20px}
@@ -153,7 +163,6 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
           <a class="btn secondary" href="#book">Book Dj MakY</a>
         </div>
       </div>
-      <div class="hero-photo"><img src="caver10.JPG" alt="Dj MakY behind the decks" fetchpriority="high"></div>
     </div>
   </div>
 
@@ -176,7 +185,7 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
     <div class="wrap">
       <div class="label"><span class="no">02</span><h2>The studio</h2></div>
       <div class="studio">
-        <img src="gallary8.JPG" alt="Dj MakY playing a set" loading="lazy">
+        <div class="vinyl-stage" aria-hidden="true"><div class="record"><div class="record-label"><span>MakY</span><small>Joy Ambassador</small></div></div><div class="arm"></div></div>
         <div class="studio-body">
           <h3>Fresh from the decks</h3>
           <p>Mixes and edits in Afro House, Afro Tech and 3-Step. Press play and feel the joy.</p>
@@ -193,7 +202,7 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
 
   <section id="gallery">
     <div class="wrap">
-      <div class="label"><span class="no">03</span><h2>The vibes</h2></div>
+      <div class="label"><span class="no">03</span><h2>Gallery</h2></div>
       <div class="gallery">
         <button aria-label="Open photo 1"><img src="gallary1.JPG" loading="lazy" alt="Dj MakY live"></button>
         <button aria-label="Open photo 2"><img src="gallary2.JPG" loading="lazy" alt="Dj MakY live"></button>
