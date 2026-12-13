@@ -43,8 +43,8 @@ nav a:hover{color:var(--text);background:var(--line)}
   linear-gradient(180deg,rgba(22,21,19,0) 55%,var(--bg) 100%)}
 .hero .wrap{position:relative;width:100%;padding-bottom:96px}
 .hero-text{max-width:560px;animation:rise 480ms var(--ease) both}
-.kicker{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-2);margin-bottom:20px}
-.hero h1{font-size:clamp(56px,9vw,112px);line-height:1.02;font-weight:500;letter-spacing:-.03em;margin:0 0 12px}
+.kicker{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-2);margin-bottom:16px}
+.hero h1{font-size:clamp(56px,9vw,112px);line-height:1.02;font-weight:500;letter-spacing:-.03em;margin:0 0 20px}
 .lede em{font-style:normal;color:var(--gold)}
 .lede{font-size:20px;line-height:30px;color:var(--text)}
 .lede span{display:block;color:var(--text-2);font-size:18px;line-height:28px;margin-top:4px}
@@ -119,9 +119,10 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
   nav{display:none;position:absolute;top:64px;left:20px;right:20px;flex-direction:column;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
   nav.open{display:flex}
   .menu-btn{display:block}
-  .hero{align-items:flex-start;background:var(--bg) url('cover1011.JPG') center bottom/auto 62% no-repeat}
-  .hero .wrap{padding:88px 20px 0}
-  .hero::before{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 38%,rgba(22,21,19,0) 54%,rgba(22,21,19,0) 88%,var(--bg) 100%)}
+  .hero{align-items:stretch;background-position:center center}
+  .hero .wrap{min-height:100svh;display:flex;padding:120px 20px 32px}
+  .hero-text{display:flex;flex-direction:column;justify-content:space-between;width:100%}
+  .hero::before{background:linear-gradient(180deg,rgba(22,21,19,.75) 0%,rgba(22,21,19,.35) 22%,rgba(22,21,19,0) 34%,rgba(22,21,19,0) 58%,rgba(22,21,19,.85) 76%,var(--bg) 100%)}
   .hero .actions{flex-wrap:nowrap}
   .hero .btn{height:44px;padding:0 16px;font-size:14px}
   .actions{margin-top:24px}
@@ -158,8 +159,11 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
   <div class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <h1>Dj MakY</h1>
+        <div class="hero-top">
         <p class="kicker">Afro House · Afro Tech · 3-Step · Gqom</p>
+        <h1>Dj MakY</h1>
+        </div>
+        <div class="hero-bottom">
         <p class="lede">Driven by warmth <em>and rhythm</em><span>Playing for the diaspora, from the islands to the world</span></p>
         <div class="actions">
           <a class="btn primary" href="https://on.soundcloud.com/MAG9spwHhiIaPgoLdC" target="_blank" rel="noopener">
@@ -167,6 +171,7 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
             Listen on SoundCloud
           </a>
           <a class="btn secondary" href="#book">Book Dj MakY</a>
+        </div>
         </div>
       </div>
     </div>
