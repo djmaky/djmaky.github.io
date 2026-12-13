@@ -68,6 +68,7 @@ section+section{border-top:1px solid var(--line)}
 .about{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center}
 .about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
 .about p{font-size:20px;line-height:32px;max-width:36rem}
+.about p+p{margin-top:16px;color:var(--text-2)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-family:var(--mono);font-size:12px;line-height:16px;color:var(--muted)}
 .meta li{list-style:none}
 .meta b{font-weight:400;color:var(--text-2)}
@@ -118,12 +119,14 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
   nav{display:none;position:absolute;top:64px;left:20px;right:20px;flex-direction:column;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
   nav.open{display:flex}
   .menu-btn{display:block}
-  .hero .wrap{padding-bottom:32px}
-  .hero::before{background:linear-gradient(180deg,rgba(22,21,19,0) 0%,rgba(22,21,19,0) 42%,rgba(22,21,19,.85) 66%,var(--bg) 100%)}
+  .hero{align-items:flex-start;background:var(--bg) url('cover1011.JPG') center bottom/auto 62% no-repeat}
+  .hero .wrap{padding:88px 20px 0}
+  .hero::before{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 38%,rgba(22,21,19,0) 54%,rgba(22,21,19,0) 88%,var(--bg) 100%)}
+  .hero .actions{flex-wrap:nowrap}
   .hero .btn{height:44px;padding:0 16px;font-size:14px}
   .actions{margin-top:24px}
   .hero h1{font-size:48px}
-  .lede{font-size:18px;line-height:28px}
+  .lede,.lede span{font-size:16px;line-height:24px}
   section{padding:64px 0}
   .about,.studio{grid-template-columns:1fr;gap:32px}
   .about p{font-size:18px;line-height:28px}
@@ -175,6 +178,7 @@ footer .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
       <div>
         <div class="label"><span class="no">01</span><h2>About me</h2></div>
         <p>From the islands to the world. A diaspora DJ moving dance floors with Afro House, Afro Tech, 3-Step and more, where people truly feel the freedom and the connection.</p>
+        <p>Dj MakY keeps the energy rising all night: deep, powerful basslines, catchy rhythms and driving percussion, stitched together with electrifying transitions. The rest happens on the dance floor.</p>
         <ul class="meta">
           <li>From <b>the islands</b></li>
           <li>Based in <b>Eindhoven</b></li>
